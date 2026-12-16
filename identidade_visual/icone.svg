@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Pesquisador de Marketing">
+<title>Pesquisador de Marketing</title>
+<rect x="5" y="5" width="118" height="118" rx="24" fill="#0A1428" stroke="#22D3EE" stroke-width="3"/>
+<rect x="10" y="10" width="108" height="108" rx="20" fill="none" stroke="#243851" stroke-width="1.5"/>
+<circle cx="54" cy="52" r="26" fill="none" stroke="#22D3EE" stroke-width="7"/>
+<polyline points="73,72 100,100" fill="none" stroke="#22D3EE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="39,60 52,42 66,59" fill="none" stroke="#A5F3FC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="39" cy="60" r="4" fill="#A5F3FC"/>
+<circle cx="52" cy="42" r="4" fill="#A5F3FC"/>
+<circle cx="66" cy="59" r="4" fill="#A5F3FC"/>
+</svg>
