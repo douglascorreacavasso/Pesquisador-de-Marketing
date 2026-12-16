@@ -6,8 +6,11 @@ import os
 from pathlib import Path
 from datetime import datetime, timezone
 from .motor import processar
+from .experiencia import rede_local, argumentos, comando_rede
+NAMESPACE="pesquisador-marketing"
+SERVICO="analisar_tecnicas"
 NOME="Pesquisador de Marketing"
-VERSAO="0.1.0"
+VERSAO="0.2.0"
 ID="Marketron.pesquisador-marketing"
 COR="#22D3EE"
 EXEMPLO="https://example.org/a | demonstração, FAQ\nhttps://example.org/b | demonstração, oferta\nhttps://example.org/c | FAQ"
@@ -27,12 +30,15 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--autoteste",action="store_true")
     p.add_argument("--entrada",type=Path)
+    argumentos(p)
     args=p.parse_args()
     if args.autoteste:
         print(json.dumps(processar(EXEMPLO),ensure_ascii=False))
         return
+    if comando_rede(args,NAMESPACE):return
     if args.entrada:
-        print(json.dumps(processar(args.entrada.read_text(encoding="utf-8")),ensure_ascii=False,indent=2))
+        r,eid=rede_local(NAMESPACE).executar(SERVICO,processar,args.entrada.read_text(encoding="utf-8"),"externa",args.chamada_id)
+        print(json.dumps({**r,"experiencia_id":eid},ensure_ascii=False,indent=2))
         return
     import tkinter as tk
     from tkinter import ttk, messagebox
@@ -59,7 +65,7 @@ def main():
     style.theme_use("clam")
     style.configure("TButton",padding=8)
     tk.Label(root,text=NOME,font=("Segoe UI",22,"bold"),bg="#0A1428",fg=COR).pack(pady=(18,8))
-    tk.Label(root,text="Fundação funcional V0.1 — operação local, sem IA",bg="#0A1428",fg="#DCE9F5").pack()
+    tk.Label(root,text="Fundação V0.2 — aprendizado por experiências, operação local",bg="#0A1428",fg="#DCE9F5").pack()
     tk.Label(root,text=HINT,bg="#0A1428",fg="#DCE9F5",wraplength=850).pack(pady=10)
     entrada=tk.Text(root,height=8,bg="#162740",fg="#FFFFFF",insertbackground="white",wrap="word")
     entrada.pack(fill="x",padx=22)
@@ -73,8 +79,10 @@ def main():
     def executar():
         try:
             texto=entrada.get("1.0","end-1c")
-            r=processar(texto)
-            if not modo.get():
+            if modo.get():r=processar(texto)
+            else:
+                r,eid=rede_local(NAMESPACE).executar(SERVICO,processar,texto)
+                r={**r,"experiencia_id":eid}
                 local=Path(os.environ.get("LOCALAPPDATA",str(Path.home()/".local"/"share")))/ID/"dados.sqlite"
                 registrar(local,texto,r)
             resultado.configure(state="normal")

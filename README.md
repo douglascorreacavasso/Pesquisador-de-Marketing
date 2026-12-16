@@ -7,3 +7,6 @@ Executar: `python -m app`. Autoteste: `python -m app --autoteste`. Testes: `pyth
 Primeira bancada: Analisar técnicas cadastradas. Modo Aula com exemplo e sem persistência; modo real registra operações em SQLite local. Ícone próprio em identidade_visual, usado na janela. Não há instalador/release homologado, nem integração completa. Consulte [especificação](documentos/ESPECIFICACAO.md) e [arquitetura](documentos/ARQUITETURA-ECOSSISTEMA.md).
 
 Autor: Douglas Corrêa Cavasso.
+
+## V0.2 — rede especializada
+Chamadas reais pela bancada e por `python -m app --entrada arquivo.txt --chamada-id ID` registram experiências, inclusive falhas. O modo aula e autoteste não gravam a rede. `--resumo-rede`, `--avaliar EVENTO 1` (ou -1) e `--exportar-experiencias pacote.json` operam localmente. O ID externo deduplica observações, não a execução; use apenas para chamadas determinísticas. Avaliação humana altera peso, não prova eficácia de marketing. Exportação SkillExperiencePack proposta, sem texto de entrada ou saída; Nerael ainda não importa. Sem pesquisa automática nesta rodada.
