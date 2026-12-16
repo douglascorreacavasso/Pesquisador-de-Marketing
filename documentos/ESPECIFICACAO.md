@@ -81,3 +81,10 @@ Separar estudo científico, guia oficial, caso promocional e anúncio observado;
 
 ## Identidade visual e distribuição
 Nome de repositório recomendado: `Pesquisador-de-Marketing`. Nome de aplicativo: **Pesquisador de Marketing**. Identidade gráfica: lupa com três nós conectados, representando descoberta e padrões. Paleta principal #22D3EE, destaque #A5F3FC, fundo azul-noite. Ícone vetorial original em [identidade/pesquisador-marketing/icone.svg](identidade/pesquisador-marketing/icone.svg); formatos de distribuição e vínculo ao programa definidos em ESTRUTURA-REPOSITORIOS.md. A marca e os nomes finais ficam sujeitos à aprovação do autor.
+
+## Revisão V1.2 — posicionamento de controles e integração opcional FOTON
+Repositório real: https://github.com/douglascorreacavasso/Pesquisador-de-Marketing. Fundação V0.1 existente; layout abaixo é alvo de desenvolvimento, não captura real.
+
+Central de missões: Nova missão, Importar evidência, Pesquisar, Pausar, Cancelar; coluna esquerda filtros e fontes, centro resultados, direita detalhes e proveniência, rodapé progresso. Mesa: três painéis referência, abstração e adaptação; botões Decompor, Agrupar, Gerar receita, Validar, Exportar briefing. Biblioteca: pesquisar, filtrar, revisar, versionar, arquivar e importar feedback. Grafo interno de evidências/receitas, sem visualização obrigatória. FOTON opcional para normalizar imagens de referência e extrair comparações; preservar arquivo original e licença.
+
+O editor FOTON não substitui a responsabilidade do especialista. Para aprendizado, aproveitar princípios de grafo ponderado do LAB_Arch-Neural-v15, com adaptador próprio e histórico privado; não importar memória de conversas ou executar código arbitrário. O aprendizado precisa de evidência, validação, versão e rollback. Ícone da aplicação permanece próprio. Nenhuma integração automaticamente operacional nesta revisão.
