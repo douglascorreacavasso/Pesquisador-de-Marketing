@@ -1,6 +1,7 @@
 """Fundação local V0.1.0 — Pesquisador de Marketing."""
 import json
 import sqlite3
+from contextlib import closing
 import os
 from pathlib import Path
 from datetime import datetime, timezone
@@ -16,7 +17,7 @@ LABEL="Analisar técnicas cadastradas"
 def registrar(banco, entrada, resultado):
     banco=Path(banco)
     banco.parent.mkdir(parents=True,exist_ok=True)
-    with sqlite3.connect(banco) as con:
+    with closing(sqlite3.connect(banco)) as con, con:
         con.execute("CREATE TABLE IF NOT EXISTS execucoes (id INTEGER PRIMARY KEY, criado_em TEXT NOT NULL, entrada TEXT NOT NULL, resultado TEXT NOT NULL)")
         con.execute("INSERT INTO execucoes(criado_em,entrada,resultado) VALUES (?,?,?)",
                     (datetime.now(timezone.utc).isoformat(),entrada,json.dumps(resultado,ensure_ascii=False)))
