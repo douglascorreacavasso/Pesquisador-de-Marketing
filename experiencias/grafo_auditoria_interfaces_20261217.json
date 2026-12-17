@@ -1,0 +1,403 @@
+{
+  "schema": "mimicry-experience-graph/1",
+  "id": "auditoria-ui-20261217-pesquisador",
+  "date": "2026-12-17",
+  "owner": "Douglas Corrêa Cavasso",
+  "role": "Pesquisador-de-Marketing",
+  "nodes": [
+    {
+      "id": "captura-revisada",
+      "type": "evidence",
+      "label": "Interface executada em Linux virtual",
+      "status": "observed",
+      "source": "https://github.com/douglascorreacavasso/Marketron/blob/evidencias/telas-49994877755/documentos/capturas/rodada-visual/pesquisador-resultado.png",
+      "revision": "d40286f3458f47c39c08239b9fdc60dd3d8ca01a",
+      "tags": [
+        "ui",
+        "qa"
+      ],
+      "metrics": {
+        "geometria": {
+          "pesquisador": [],
+          "pesquisador-minimo": [],
+          "pesquisador-resultado": [],
+          "pesquisador-missao": []
+        },
+        "visual": {
+          "CIS_controle_mae": 0,
+          "OTA_roi": {
+            "roi": [
+              0,
+              0,
+              256,
+              256
+            ],
+            "native_size": [
+              256,
+              256
+            ],
+            "rgb_quantiles": [
+              [
+                10,
+                20,
+                40
+              ],
+              [
+                10,
+                20,
+                40
+              ],
+              [
+                10,
+                20,
+                40
+              ],
+              [
+                22,
+                39,
+                64
+              ],
+              [
+                49,
+                130,
+                146
+              ]
+            ],
+            "edge_orientation_deg": 5.151992347609564,
+            "orientation_strength": 0.12669278817111818,
+            "gradient_xy": [
+              7.398177083333334,
+              6.259252450980392
+            ],
+            "mode": "reviewed_roi",
+            "physical_material": null,
+            "metric_depth": null
+          },
+          "OCROTA": {
+            "segmentation": "full_plane",
+            "depth_kind": "visible_silhouette_prior_not_measured"
+          },
+          "VOTRA": {
+            "global_quality": {
+              "analysis_size_px": [
+                640,
+                492
+              ],
+              "dark_fraction": 0.000006351626016260163,
+              "bright_fraction": 0.000009527439024390244,
+              "contrast_p05_p95": 36,
+              "laplacian_variance": 1294.6920858739838,
+              "warnings": [],
+              "basis": "heuristic_not_calibrated"
+            },
+            "tiles": [
+              {
+                "bbox_analysis_px": [
+                  0,
+                  0,
+                  197,
+                  152
+                ],
+                "contrast_p01_p99": 157,
+                "laplacian_variance": 3995.4225905232383,
+                "signal": true
+              },
+              {
+                "bbox_analysis_px": [
+                  148,
+                  0,
+                  345,
+                  152
+                ],
+                "contrast_p01_p99": 147,
+                "laplacian_variance": 4291.157264732577,
+                "signal": true
+              },
+              {
+                "bbox_analysis_px": [
+                  295,
+                  0,
+                  492,
+                  152
+                ],
+                "contrast_p01_p99": 142,
+                "laplacian_variance": 3046.3580444907348,
+                "signal": true
+              },
+              {
+                "bbox_analysis_px": [
+                  443,
+                  0,
+                  640,
+                  152
+                ],
+                "contrast_p01_p99": 114.56999999999971,
+                "laplacian_variance": 591.8615025443077,
+                "signal": true
+              },
+              {
+                "bbox_analysis_px": [
+                  0,
+                  113,
+                  197,
+                  265
+                ],
+                "contrast_p01_p99": 161,
+                "laplacian_variance": 4759.887637861759,
+                "signal": true
+              },
+              {
+                "bbox_analysis_px": [
+                  148,
+                  113,
+                  345,
+                  265
+                ],
+                "contrast_p01_p99": 142,
+                "laplacian_variance": 2336.400039460069,
+                "signal": true
+              },
+              {
+                "bbox_analysis_px": [
+                  295,
+                  113,
+                  492,
+                  265
+                ],
+                "contrast_p01_p99": 23,
+                "laplacian_variance": 42.053662132757346,
+                "signal": false
+              },
+              {
+                "bbox_analysis_px": [
+                  443,
+                  113,
+                  640,
+                  265
+                ],
+                "contrast_p01_p99": 23,
+                "laplacian_variance": 17.03199305370024,
+                "signal": false
+              },
+              {
+                "bbox_analysis_px": [
+                  0,
+                  227,
+                  197,
+                  379
+                ],
+                "contrast_p01_p99": 142,
+                "laplacian_variance": 2486.3094173321147,
+                "signal": true
+              },
+              {
+                "bbox_analysis_px": [
+                  148,
+                  227,
+                  345,
+                  379
+                ],
+                "contrast_p01_p99": 142,
+                "laplacian_variance": 1511.6842522274103,
+                "signal": true
+              },
+              {
+                "bbox_analysis_px": [
+                  295,
+                  227,
+                  492,
+                  379
+                ],
+                "contrast_p01_p99": 36,
+                "laplacian_variance": 184.4886280197878,
+                "signal": true
+              },
+              {
+                "bbox_analysis_px": [
+                  443,
+                  227,
+                  640,
+                  379
+                ],
+                "contrast_p01_p99": 18,
+                "laplacian_variance": 30.939553833823137,
+                "signal": false
+              },
+              {
+                "bbox_analysis_px": [
+                  0,
+                  340,
+                  197,
+                  492
+                ],
+                "contrast_p01_p99": 32,
+                "laplacian_variance": 20.949372161367886,
+                "signal": true
+              },
+              {
+                "bbox_analysis_px": [
+                  148,
+                  340,
+                  345,
+                  492
+                ],
+                "contrast_p01_p99": 18,
+                "laplacian_variance": 12.894736842105264,
+                "signal": false
+              },
+              {
+                "bbox_analysis_px": [
+                  295,
+                  340,
+                  492,
+                  492
+                ],
+                "contrast_p01_p99": 18,
+                "laplacian_variance": 12.894736842105264,
+                "signal": false
+              },
+              {
+                "bbox_analysis_px": [
+                  443,
+                  340,
+                  640,
+                  492
+                ],
+                "contrast_p01_p99": 32,
+                "laplacian_variance": 20.949372161367886,
+                "signal": true
+              }
+            ],
+            "signal_tiles": 11,
+            "sparse_detail_signal": true,
+            "basis": "experimental_correlated_tile_heuristic_not_calibrated"
+          },
+          "MRC": {
+            "orientation": [
+              0.19778403639793396,
+              0.06577248126268387,
+              0.05049210786819458,
+              0.05154639482498169,
+              0.05182242766022682,
+              0.08644957840442657,
+              0.20231057703495026,
+              0.05100317671895027,
+              0.050035540014505386,
+              0.05333343893289566,
+              0.05677330866456032,
+              0.08267683535814285
+            ],
+            "fine_std": 0.051464956253767014,
+            "middle_std": 0.03494253382086754
+          },
+          "RIP": {
+            "schema": 1,
+            "perfil": "desktop",
+            "homologado": false,
+            "normas": [
+              "PTSA v1.0",
+              "Universal 2026-12-15"
+            ],
+            "checks": [
+              {
+                "id": "perfil",
+                "estado": "observado",
+                "evidencia": "desktop"
+              },
+              {
+                "id": "index",
+                "estado": "observado",
+                "evidencia": "index.html"
+              },
+              {
+                "id": "readme",
+                "estado": "observado",
+                "evidencia": "README.md"
+              },
+              {
+                "id": "documentacao",
+                "estado": "observado",
+                "evidencia": [
+                  "documentos"
+                ]
+              },
+              {
+                "id": "testes",
+                "estado": "observado",
+                "evidencia": [
+                  "tests"
+                ]
+              },
+              {
+                "id": "manifesto_release",
+                "estado": "pendente",
+                "evidencia": "release.json; formatos equivalentes precisam de revisão"
+              },
+              {
+                "id": "instalador_windows_raiz",
+                "estado": "verificar_release_ou_instalador_ausente",
+                "evidencia": []
+              },
+              {
+                "id": "instalacao_nativa",
+                "estado": "nao_testado",
+                "evidencia": "requer evidência de execução; inventário não aprova"
+              },
+              {
+                "id": "atualizacao_mesmo_produto",
+                "estado": "nao_testado",
+                "evidencia": "requer evidência de execução; inventário não aprova"
+              },
+              {
+                "id": "preservacao_dados",
+                "estado": "nao_testado",
+                "evidencia": "requer evidência de execução; inventário não aprova"
+              },
+              {
+                "id": "rollback",
+                "estado": "nao_testado",
+                "evidencia": "requer evidência de execução; inventário não aprova"
+              },
+              {
+                "id": "links_e_integridade",
+                "estado": "nao_testado",
+                "evidencia": "requer evidência de execução; inventário não aprova"
+              },
+              {
+                "id": "regressao",
+                "estado": "nao_testado",
+                "evidencia": "requer evidência de execução; inventário não aprova"
+              },
+              {
+                "id": "auditoria_independente",
+                "estado": "nao_testado",
+                "evidencia": "requer evidência de execução; inventário não aprova"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "licao-ui",
+      "type": "lesson",
+      "label": "Organizar controles e preservar estados",
+      "rule": "Separar entrada, ação principal, modo aula e resultado; verificar tamanho mínimo, resultado real e contraste. Não confundir ausência de flags geométricas com homologação completa.",
+      "status": "candidate_rule",
+      "tags": [
+        "ui",
+        "qa"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "captura-revisada",
+      "to": "licao-ui",
+      "relation": "supports"
+    }
+  ],
+  "training_status": "not_neural_training",
+  "gep_status": "not_imported",
+  "promotion": "candidate"
+}
