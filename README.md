@@ -14,3 +14,6 @@ Chamadas reais pela bancada e por `python -m app --entrada arquivo.txt --chamada
 ## Rodada V5 — prova de integração
 Trafilatura e ImageHash em execução local; cliente SearXNG com teste HTTP simulado, não instância real. Busca reversa externa e coleta real de redes sociais pendentes.
 Executar: `python -m app.descoberta_v3 --help`. Instalar dependências de desenvolvimento conforme requirements.txt. Arquitetura: [V4 combinada](documentos/ARQUITETURA-COMBINADA-V4-20261217.md). Testes em CI vinculados ao commit; não homologação. Sem alteração da entrada legada, sem release ou instalador novo.
+
+## Central experimental V2.2 — 17/12/2026
+Executar `python -m app.central_v22` (ou `INICIAR_CENTRAL_WINDOWS.bat`, exige Python e dependências). SearXNG opcional: `python -m app.central_v22 --searx-port 8080`. Banco próprio, sem migração automática; entrada legada preservada. Ficha, galeria, pesquisa, importação, comparação de fotografias, indícios, dossiê e diagnóstico. [Documentação consolidada](documentos/PESQUISADOR-MARKETING-V2.2.md). Ainda não é release homologada; UI e serviços externos a validar.
