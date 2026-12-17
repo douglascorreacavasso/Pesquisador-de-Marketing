@@ -4,6 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from .acervo_v21 import Store, extract, url
 from . import descoberta_v3 as engines
+from .laboratorio_v23 import Missions, discovery_links
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "central_web"
@@ -54,8 +55,9 @@ class Handler(BaseHTTPRequestHandler):
         if not self.allowed(): return
         path=self.path.split("?")[0]
         s=self.server
-        if path=="/api/health": return self.send_data({"version":"2.2","csrf":s.token,"searx_port":s.searx_port})
+        if path=="/api/health": return self.send_data({"version":"2.3","csrf":s.token,"searx_port":s.searx_port})
         if path=="/api/records": return self.send_data(s.store.list())
+        if path=="/api/missions": return self.send_data(s.missions.list())
         if path=="/api/events": return self.send_data(s.store.events())
         if path=="/api/export": return self.send_data(s.store.pack())
         routes={"/":(WEB/"index.html","text/html; charset=utf-8"),
@@ -81,6 +83,10 @@ class Handler(BaseHTTPRequestHandler):
                 r=search(j.get("query",""),s.searx_port,j.get("category","general"))
             elif self.path=="/api/patch": r=s.store.patch(j.get("id"),j)
             elif self.path=="/api/compare": r={"comparacoes":compare(j.get("images"))}
+            elif self.path=="/api/discovery-links": r={"links":discovery_links(j.get("query"))}
+            elif self.path=="/api/mission-create": r=s.missions.create(j)
+            elif self.path=="/api/mission-attach": r=s.missions.attach(j.get("id"),j.get("ids"))
+            elif self.path=="/api/mission-recipes": r=s.missions.recipes(j.get("id"))
             else: return self.send_data({"error":"Rota inexistente."},404)
             self.send_data(r)
         except (ValueError,TypeError,KeyError) as e: self.send_data({"error":str(e)},400)
@@ -89,7 +95,7 @@ def make_server(db,port=8765,searx_port=0):
     s=ThreadingHTTPServer(("127.0.0.1",port),Handler)
     p=s.server_port; s.hosts={f"127.0.0.1:{p}",f"localhost:{p}"}
     s.origins={f"http://{h}" for h in s.hosts}; s.token=secrets.token_urlsafe(32)
-    s.store=Store(db); s.searx_port=searx_port
+    s.store=Store(db); s.missions=Missions(s.store); s.searx_port=searx_port
     return s
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -101,7 +107,7 @@ def main():
     if not 0<=args.searx_port<=65535: parser.error("Porta SearXNG inválida.")
     s=make_server(args.db,args.port,args.searx_port)
     address=f"http://127.0.0.1:{s.server_port}/"
-    print("Central V2.2:",address,flush=True)
+    print("Central V2.3:",address,flush=True)
     if not args.no_browser: webbrowser.open(address)
     try: s.serve_forever()
     except KeyboardInterrupt: pass

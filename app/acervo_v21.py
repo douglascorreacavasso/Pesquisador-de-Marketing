@@ -3,6 +3,7 @@ import hashlib, json, re, sqlite3, unicodedata, uuid, urllib.parse, urllib.reque
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+from contextlib import closing, contextmanager
 
 def now(): return datetime.now(timezone.utc).isoformat()
 def txt(x,n=2000): return x.strip()[:n] if isinstance(x,str) else ''
@@ -78,30 +79,48 @@ def normalize(r):
 class Store:
     def __init__(self,path):
         self.path=Path(path); self.path.parent.mkdir(parents=True,exist_ok=True)
-        with self.connect() as c:
+        with self.transaction() as c:
             c.executescript('CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, fingerprint TEXT UNIQUE NOT NULL, body TEXT NOT NULL); CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY, at TEXT, action TEXT, detail TEXT);')
     def connect(self): return sqlite3.connect(self.path,timeout=10)
+    @contextmanager
+    def transaction(self, write=False):
+        with closing(self.connect()) as c, c:
+            if write: c.execute("BEGIN IMMEDIATE")
+            yield c
     def add(self,rows):
         if not isinstance(rows,list) or len(rows)>200: raise ValueError('Máximo de 200 registros por lote.')
         clean=[normalize(r) for r in rows]; added=0
-        with self.connect() as c:
+        with self.transaction(write=True) as c:
             for d in clean:
                 fingerprint=hashlib.sha256(('url:'+keyurl(d['url']) if d['url'] else 'content:'+fold(d['title'])+'\n'+d['copy']+'\n'+d['full_text']).encode()).hexdigest()
                 added+=c.execute('INSERT OR IGNORE INTO records VALUES(?,?,?)',(d['id'],fingerprint,json.dumps(d,ensure_ascii=False))).rowcount
             c.execute('INSERT INTO events(at,action,detail) VALUES(?,?,?)',(now(),'import',json.dumps({'added':added,'duplicates':len(clean)-added})))
         return {'added':added,'duplicates':len(clean)-added}
     def list(self):
-        with self.connect() as c: return [json.loads(r[0]) for r in c.execute('SELECT body FROM records ORDER BY rowid DESC')]
+        with self.transaction() as c: return [json.loads(r[0]) for r in c.execute('SELECT body FROM records ORDER BY rowid DESC')]
     def patch(self,id,updates):
-        with self.connect() as c:
+        with self.transaction(write=True) as c:
             row=c.execute('SELECT body FROM records WHERE id=?',(id,)).fetchone()
             if not row: raise ValueError('Registro inexistente.')
             d=json.loads(row[0]);
             if 'note' in updates: d['note']=txt(updates['note'],4000)
             if 'favorite' in updates: d['favorite']=updates['favorite'] is True
+            if 'reviewed_techniques' in updates:
+                from .receitas import TECNICAS
+                ts=updates['reviewed_techniques']
+                if not isinstance(ts,list) or any(not isinstance(t,str) or t not in TECNICAS for t in ts):
+                    raise ValueError('Técnicas revisadas inválidas.')
+                d['reviewed_techniques']=sorted(set(ts))
+                d['reviewed_at']=now()
+            if 'rights' in updates:
+                if updates['rights']!='reference' or not d['url']:
+                    raise ValueError('Revogação exige referência com URL. Use nova importação autorizada para ampliar direitos.')
+                d.update(rights='reference',copy='',full_text='',tags=[],analysis=[],strategy='')
+                d.pop('reviewed_techniques',None); d.pop('reviewed_at',None)
+            c.execute('INSERT INTO events(at,action,detail) VALUES(?,?,?)',(now(),'review',json.dumps({'id':id,'fields':sorted(set(updates)&{'note','favorite','reviewed_techniques','rights'})})))
             c.execute('UPDATE records SET body=? WHERE id=?',(json.dumps(d,ensure_ascii=False),id)); return d
     def events(self):
-        with self.connect() as c: return [{'at':r[0],'action':r[1],'detail':json.loads(r[2])} for r in c.execute('SELECT at,action,detail FROM events ORDER BY id DESC LIMIT 50')]
+        with self.transaction() as c: return [{'at':r[0],'action':r[1],'detail':json.loads(r[2])} for r in c.execute('SELECT at,action,detail FROM events ORDER BY id DESC LIMIT 50')]
     def pack(self): return {'schema_version':'2.1-draft','kind':'ResearchPack','message_id':uuid.uuid4().hex,'producer':'Pesquisador de Marketing','created_at':now(),'evidencias':self.list(),'warning':'Contrato experimental; hipóteses não comprovam eficácia.'}
 
 def searx_search(base,query):
