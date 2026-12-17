@@ -1,0 +1,2 @@
+# V0.5 — bancada de missão
+Novo formulário com produto, revisão, fatos por linha, CTA, fonte e cinco técnicas. Normaliza URLs, reúne técnicas de fontes repetidas, permite remover referências, gera ResearchPack pelo motor existente. Mantém modo aula isolado e memória real no fluxo normal. Pesquisa ainda anotada pelo operador, não coleta externa; não há persistência de rascunho ou homologação visual. Testes do contrato de formulário.

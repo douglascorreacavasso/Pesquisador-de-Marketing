@@ -11,7 +11,7 @@ from .experiencia import rede_local, argumentos, comando_rede
 NAMESPACE="pesquisador-marketing"
 SERVICO="analisar_tecnicas"
 NOME="Pesquisador de Marketing"
-VERSAO="0.4.0"
+VERSAO="0.5.0"
 ID="Marketron.pesquisador-marketing"
 COR="#22D3EE"
 EXEMPLO="https://example.org/a | demonstração, FAQ\nhttps://example.org/b | demonstração, oferta\nhttps://example.org/c | FAQ"
@@ -66,7 +66,7 @@ def main():
     style.theme_use("clam")
     style.configure("TButton",padding=8)
     tk.Label(root,text=NOME,font=("Segoe UI",22,"bold"),bg="#0A1428",fg=COR).pack(pady=(18,8))
-    tk.Label(root,text="Fundação V0.4 — aprendizado por experiências, operação local",bg="#0A1428",fg="#DCE9F5").pack()
+    tk.Label(root,text="Fundação V0.5 — aprendizado por experiências, operação local",bg="#0A1428",fg="#DCE9F5").pack()
     tk.Label(root,text=HINT,bg="#0A1428",fg="#DCE9F5",wraplength=850).pack(pady=10)
     entrada=tk.Text(root,height=8,bg="#162740",fg="#FFFFFF",insertbackground="white",wrap="word")
     entrada.pack(fill="x",padx=22)
@@ -125,6 +125,14 @@ def main():
     arquivos=ttk.Frame(root);arquivos.pack(fill="x",padx=22,pady=(0,8))
     ttk.Button(arquivos,text="Importar arquivo",command=importar).pack(side="left")
     ttk.Button(arquivos,text="Exportar ResearchPack",command=exportar).pack(side="left",padx=8)
+    def nova_missao():
+        from .bancada import abrir_formulario
+        def receber(pedido):
+            limpar_saida();entrada.delete("1.0","end")
+            entrada.insert("1.0",json.dumps(pedido,ensure_ascii=False,indent=2));executar()
+        abrir_formulario(root,receber)
+    ttk.Button(arquivos,text="Nova missão",command=nova_missao).pack(side="left",padx=8)
+
     resultado.pack(fill="both",expand=True,padx=22,pady=(0,22))
     exemplo()
     root.mainloop()
