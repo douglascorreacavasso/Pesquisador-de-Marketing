@@ -88,3 +88,7 @@ Repositório real: https://github.com/douglascorreacavasso/Pesquisador-de-Market
 Central de missões: Nova missão, Importar evidência, Pesquisar, Pausar, Cancelar; coluna esquerda filtros e fontes, centro resultados, direita detalhes e proveniência, rodapé progresso. Mesa: três painéis referência, abstração e adaptação; botões Decompor, Agrupar, Gerar receita, Validar, Exportar briefing. Biblioteca: pesquisar, filtrar, revisar, versionar, arquivar e importar feedback. Grafo interno de evidências/receitas, sem visualização obrigatória. FOTON opcional para normalizar imagens de referência e extrair comparações; preservar arquivo original e licença.
 
 O editor FOTON não substitui a responsabilidade do especialista. Para aprendizado, aproveitar princípios de grafo ponderado do LAB_Arch-Neural-v15, com adaptador próprio e histórico privado; não importar memória de conversas ou executar código arbitrário. O aprendizado precisa de evidência, validação, versão e rollback. Ícone da aplicação permanece próprio. Nenhuma integração automaticamente operacional nesta revisão.
+
+
+## Revisão V4 — combinação de motores (17/12/2026)
+A especificação mais recente é complementada por [ARQUITETURA-COMBINADA-V4-20261217.md](ARQUITETURA-COMBINADA-V4-20261217.md), matriz operação→motor→contrato, integração própria/externa, bancadas e critérios de aceite. A correção de escopo de 17/12 prevalece; as funcionalidades históricas e testes anteriores permanecem. Este incremento é documental e não declara integrações implementadas.
