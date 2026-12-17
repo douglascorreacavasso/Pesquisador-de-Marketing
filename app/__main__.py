@@ -6,15 +6,16 @@ import os
 from pathlib import Path
 from datetime import datetime, timezone
 from .motor import processar
+from .arquivos import ler_entrada, exportar_resultado, ResultadoSessao
 from .experiencia import rede_local, argumentos, comando_rede
 NAMESPACE="pesquisador-marketing"
 SERVICO="analisar_tecnicas"
 NOME="Pesquisador de Marketing"
-VERSAO="0.2.0"
+VERSAO="0.4.0"
 ID="Marketron.pesquisador-marketing"
 COR="#22D3EE"
 EXEMPLO="https://example.org/a | demonstração, FAQ\nhttps://example.org/b | demonstração, oferta\nhttps://example.org/c | FAQ"
-HINT="Uma referência por linha, com fonte e técnicas separadas por |. Ex.: https://exemplo.com/a | demonstração, FAQ"
+HINT="Referências por linha ou JSON pesquisa_estrategica. Importe arquivo e execute em modo real para exportar ResearchPack."
 LABEL="Analisar técnicas cadastradas"
 
 def registrar(banco, entrada, resultado):
@@ -37,11 +38,11 @@ def main():
         return
     if comando_rede(args,NAMESPACE):return
     if args.entrada:
-        r,eid=rede_local(NAMESPACE).executar(SERVICO,processar,args.entrada.read_text(encoding="utf-8"),"externa",args.chamada_id)
+        r,eid=rede_local(NAMESPACE).executar(SERVICO,processar,ler_entrada(args.entrada),"externa",args.chamada_id)
         print(json.dumps({**r,"experiencia_id":eid},ensure_ascii=False,indent=2))
         return
     import tkinter as tk
-    from tkinter import ttk, messagebox
+    from tkinter import ttk, messagebox, filedialog
     if os.name=="nt":
         try:
             import ctypes
@@ -65,7 +66,7 @@ def main():
     style.theme_use("clam")
     style.configure("TButton",padding=8)
     tk.Label(root,text=NOME,font=("Segoe UI",22,"bold"),bg="#0A1428",fg=COR).pack(pady=(18,8))
-    tk.Label(root,text="Fundação V0.2 — aprendizado por experiências, operação local",bg="#0A1428",fg="#DCE9F5").pack()
+    tk.Label(root,text="Fundação V0.4 — aprendizado por experiências, operação local",bg="#0A1428",fg="#DCE9F5").pack()
     tk.Label(root,text=HINT,bg="#0A1428",fg="#DCE9F5",wraplength=850).pack(pady=10)
     entrada=tk.Text(root,height=8,bg="#162740",fg="#FFFFFF",insertbackground="white",wrap="word")
     entrada.pack(fill="x",padx=22)
@@ -73,10 +74,38 @@ def main():
     barra=ttk.Frame(root)
     barra.pack(fill="x",padx=22,pady=10)
     modo=tk.BooleanVar(value=True)
+    sessao=ResultadoSessao()
+    def limpar_saida():
+        sessao.limpar()
+        resultado.configure(state="normal")
+        resultado.delete("1.0","end")
+        resultado.configure(state="disabled")
+    def importar():
+        path=filedialog.askopenfilename(title="Importar entrada do especialista",filetypes=[("JSON ou texto","*.json *.txt"),("Todos","*.*")])
+        if not path:return
+        try:
+            raw=ler_entrada(path)
+            limpar_saida()
+            entrada.delete("1.0","end");entrada.insert("1.0",raw)
+            messagebox.showinfo("Arquivo importado","Confira a entrada e desmarque Modo Aula para registrar e exportar o resultado real.")
+        except Exception as exc:messagebox.showerror("Importação",str(exc))
+    def exportar():
+        try:
+            r=sessao.obter(entrada.get("1.0","end-1c"),modo.get())
+            if r.get("tipo")!="ResearchPack":
+                raise ValueError("Este resultado não é ResearchPack; use a entrada estruturada do fluxo integrado.")
+            path=filedialog.asksaveasfilename(title="Exportar ResearchPack",initialfile="research.json",defaultextension=".json",filetypes=[("JSON","*.json")])
+            if path:
+                exportar_resultado(path,r)
+                messagebox.showinfo("Exportação","Pacote salvo. Importe no próximo programa.")
+        except Exception as exc:messagebox.showerror("Exportação",str(exc))
+
     def exemplo():
         modo.set(True)
+        limpar_saida()
         entrada.delete("1.0","end");entrada.insert("1.0",EXEMPLO)
     def executar():
+        limpar_saida()
         try:
             texto=entrada.get("1.0","end-1c")
             if modo.get():r=processar(texto)
@@ -85,6 +114,7 @@ def main():
                 r={**r,"experiencia_id":eid}
                 local=Path(os.environ.get("LOCALAPPDATA",str(Path.home()/".local"/"share")))/ID/"dados.sqlite"
                 registrar(local,texto,r)
+            sessao.guardar(texto,r,modo.get())
             resultado.configure(state="normal")
             resultado.delete("1.0","end");resultado.insert("1.0",json.dumps(r,ensure_ascii=False,indent=2));resultado.configure(state="disabled")
         except Exception as e:
@@ -92,6 +122,9 @@ def main():
     ttk.Button(barra,text="Exemplo — Modo Aula",command=exemplo).pack(side="left")
     ttk.Button(barra,text=LABEL,command=executar).pack(side="left",padx=8)
     ttk.Checkbutton(barra,text="Modo Aula (não grava histórico)",variable=modo).pack(side="left")
+    arquivos=ttk.Frame(root);arquivos.pack(fill="x",padx=22,pady=(0,8))
+    ttk.Button(arquivos,text="Importar arquivo",command=importar).pack(side="left")
+    ttk.Button(arquivos,text="Exportar ResearchPack",command=exportar).pack(side="left",padx=8)
     resultado.pack(fill="both",expand=True,padx=22,pady=(0,22))
     exemplo()
     root.mainloop()
