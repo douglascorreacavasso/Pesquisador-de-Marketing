@@ -14,7 +14,7 @@ def smoke():
         base=f"http://127.0.0.1:{server.server_port}"
         try:
             with urlopen(base+"/api/health",timeout=10) as r:
-                assert json.load(r)["version"]=="2.4"
+                assert json.load(r)["version"]=="2.5"
             with urlopen(base,timeout=10) as r:
                 assert b"ACERVO REAL" in r.read()
             with urlopen(base+"/api/media-capabilities",timeout=10) as r:
@@ -24,7 +24,15 @@ def smoke():
 
 def main():
     if "--smoke-test" in sys.argv:
-        smoke();return
+        import traceback
+        report=Path(os.environ.get("PM_SMOKE_REPORT",str(Path(tempfile.gettempdir())/"pm-smoke.txt")))
+        try:
+            smoke()
+            report.write_text("OK",encoding="utf-8")
+        except BaseException:
+            report.write_text(traceback.format_exc(),encoding="utf-8")
+            raise SystemExit(1)
+        return
     import tkinter as tk
     from tkinter import ttk, messagebox
     if os.name=="nt":
@@ -32,7 +40,7 @@ def main():
         try: ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Marketron.pesquisador-marketing.central")
         except Exception: pass
     root=tk.Tk()
-    root.title("Pesquisador de Marketing • Central V2.4")
+    root.title("Pesquisador de Marketing • Central V2.5")
     root.geometry("560x320");root.minsize(480,280)
     icon=Path(__file__).resolve().parent/"identidade_visual"/"app.ico"
     if os.name=="nt" and icon.exists():

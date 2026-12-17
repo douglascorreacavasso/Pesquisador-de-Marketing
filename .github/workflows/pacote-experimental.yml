@@ -14,7 +14,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-por ffmpeg fonts-dejavu-core
-      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install -r requirements.txt -r requirements-web.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m unittest discover -s tests -p test_coleta_real.py -v
+        env:
+          PM_REAL_WEB: '1'
       - run: python -m unittest discover -s tests -p test_midia_real.py -v
         env:
           PM_REAL_MEDIA: '1'
@@ -26,17 +30,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements.txt "pyinstaller>=6.11,<7"
+      - run: python -m pip install -r requirements.txt -r requirements-web.txt "pyinstaller>=6.11,<7"
       - run: python -m unittest discover -s tests -v
       - run: python launcher.py --smoke-test
       - name: Construir aplicativo
-        run: python -m PyInstaller --noconfirm --clean --onedir --windowed --name PesquisadorMarketing --icon identidade_visual/app.ico --add-data "app/central_web;app/central_web" --add-data "identidade_visual;identidade_visual" --collect-all trafilatura --collect-all justext --collect-all dateparser launcher.py
+        run: python -m PyInstaller --noconfirm --clean --onedir --windowed --name PesquisadorMarketing --icon identidade_visual/app.ico --add-data "app/central_web;app/central_web" --add-data "identidade_visual;identidade_visual" --collect-all trafilatura --collect-all justext --collect-all dateparser --collect-all playwright launcher.py
       - name: Autoteste do executável
         shell: pwsh
         run: |
+          $env:PM_SMOKE_REPORT = Join-Path $env:RUNNER_TEMP "pm-smoke.txt"
           $p = Start-Process -FilePath ".\dist\PesquisadorMarketing\PesquisadorMarketing.exe" -ArgumentList "--smoke-test" -PassThru
           if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "Timeout no autoteste" }
-          if ($p.ExitCode -ne 0) { throw "Autoteste falhou: $($p.ExitCode)" }
+          if (Test-Path $env:PM_SMOKE_REPORT) { Get-Content $env:PM_SMOKE_REPORT }
+          if ($p.ExitCode -ne 0 -or !(Test-Path $env:PM_SMOKE_REPORT) -or (Get-Content $env:PM_SMOKE_REPORT -Raw).Trim() -ne "OK") { throw "Autoteste falhou: $($p.ExitCode)" }
       - name: Construir instalador
         shell: pwsh
         run: |
@@ -45,6 +51,25 @@ jobs:
           & $iscc instalador\pesquisador.iss
           if ($LASTEXITCODE -ne 0) { throw "Compilação do instalador falhou" }
           Get-FileHash dist\instalador\*.exe -Algorithm SHA256 | Format-List | Out-File -Encoding utf8 dist\instalador\SHA256.txt
+      - name: Instalar, executar e desinstalar em runner Windows
+        shell: pwsh
+        run: |
+          $setup = (Get-ChildItem dist\instalador\*.exe | Select-Object -First 1).FullName
+          $dest = Join-Path $env:RUNNER_TEMP "PM-install-test"
+          $data = Join-Path $env:LOCALAPPDATA "PesquisadorMarketingV22"
+          New-Item -ItemType Directory -Force $data | Out-Null
+          Set-Content (Join-Path $data "ci-preserve.txt") "preservar"
+          $p = Start-Process $setup -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$dest`"" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Instalação falhou" }
+          Remove-Item $env:PM_SMOKE_REPORT -ErrorAction SilentlyContinue
+          $p = Start-Process (Join-Path $dest "PesquisadorMarketing.exe") -ArgumentList "--smoke-test" -PassThru
+          if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "Timeout instalado" }
+          if ($p.ExitCode -ne 0 -or !(Test-Path $env:PM_SMOKE_REPORT) -or (Get-Content $env:PM_SMOKE_REPORT -Raw).Trim() -ne "OK") { throw "Aplicação instalada falhou" }
+          $p = Start-Process (Join-Path $dest "unins000.exe") -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" -Wait -PassThru
+          if ($p.ExitCode -ne 0 -or (Test-Path (Join-Path $dest "PesquisadorMarketing.exe"))) { throw "Desinstalação falhou" }
+          if (!(Test-Path (Join-Path $data "ci-preserve.txt"))) { throw "Dados não preservados" }
+      - name: Inventário de versões e licenças
+        run: python -m pip inspect > dist/instalador/pip-inspect.json
       - uses: actions/upload-artifact@v4
         with:
           name: PesquisadorMarketing-Windows-experimental

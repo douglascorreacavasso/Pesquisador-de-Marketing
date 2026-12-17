@@ -6,6 +6,9 @@ from .acervo_v21 import Store, extract, url
 from . import descoberta_v3 as engines
 from .laboratorio_v23 import Missions, discovery_links
 from . import midia_v24 as media
+from .coleta_v25 import collect_page
+from .social_v25 import search_social, PROVIDERS
+from .downloads_v25 import download
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "central_web"
@@ -42,6 +45,9 @@ def compare(items):
             for x in result]
 
 class Handler(BaseHTTPRequestHandler):
+    def log_message(self,format,*args):
+        import sys
+        if sys.stderr is not None: super().log_message(format,*args)
     def send_data(self,data,status=200,kind="application/json; charset=utf-8"):
         if not isinstance(data,bytes): data=json.dumps(data,ensure_ascii=False).encode()
         self.send_response(status)
@@ -56,8 +62,9 @@ class Handler(BaseHTTPRequestHandler):
         if not self.allowed(): return
         path=self.path.split("?")[0]
         s=self.server
-        if path=="/api/health": return self.send_data({"version":"2.4","csrf":s.token,"searx_port":s.searx_port})
+        if path=="/api/health": return self.send_data({"version":"2.5","csrf":s.token,"searx_port":s.searx_port})
         if path=="/api/records": return self.send_data(s.store.list())
+        if path=="/api/social-providers": return self.send_data(PROVIDERS)
         if path=="/api/missions": return self.send_data(s.missions.list())
         if path=="/api/media-capabilities": return self.send_data(media.capabilities())
         if path=="/api/events": return self.send_data(s.store.events())
@@ -89,6 +96,11 @@ class Handler(BaseHTTPRequestHandler):
             elif self.path=="/api/mission-create": r=s.missions.create(j)
             elif self.path=="/api/mission-attach": r=s.missions.attach(j.get("id"),j.get("ids"))
             elif self.path=="/api/mission-recipes": r=s.missions.recipes(j.get("id"))
+            elif self.path=="/api/collect-page":
+                d=collect_page(j.get("url"),j.get("terms"),j.get("authorized"))
+                r={"record":d,**s.store.add([d])}
+            elif self.path=="/api/social-search": r=search_social(j.get("provider"),j.get("query"),j.get("terms"))
+            elif self.path=="/api/media-download": r=download(j.get("engine"),j.get("url"),j.get("authorized"),j.get("terms"),s.store.path.parent/"downloads")
             elif self.path=="/api/media-analyze": r=media.analyze_file(j.get("file"),j.get("kind"),j.get("authorized"),j.get("language","por+eng"))
             else: return self.send_data({"error":"Rota inexistente."},404)
             self.send_data(r)
@@ -110,7 +122,7 @@ def main():
     if not 0<=args.searx_port<=65535: parser.error("Porta SearXNG inválida.")
     s=make_server(args.db,args.port,args.searx_port)
     address=f"http://127.0.0.1:{s.server_port}/"
-    print("Central V2.4:",address,flush=True)
+    print("Central V2.5:",address,flush=True)
     if not args.no_browser: webbrowser.open(address)
     try: s.serve_forever()
     except KeyboardInterrupt: pass

@@ -26,3 +26,6 @@ Bancada de mídia local autorizada: paleta, dimensões, SHA-256, OCR Tesseract e
 
 ## V2.4.1 — pacote experimental
 `python launcher.py` abre controlador desktop; `python launcher.py --smoke-test` valida o servidor local. Workflow separado para ensaios reais de mídia e geração experimental de instalador Windows. [Detalhes e limites](documentos/RODADA-V2.4.1.md). Sem release homologada.
+
+## V2.5 — coleta e APIs oficiais
+`python -m pip install -r requirements-web.txt` e `python -m playwright install chromium` (Linux); Windows usa Edge instalado. `python launcher.py`. CLI gallery-dl/yt-dlp opcionais no PATH, domínios permitidos em PM_MEDIA_ALLOWED_HOSTS, chave YouTube em PM_YOUTUBE_API_KEY. [Limites, auditoria e testes](documentos/RODADA-V2.5.md). Não homologado.

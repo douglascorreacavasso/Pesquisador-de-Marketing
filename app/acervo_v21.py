@@ -75,6 +75,9 @@ def normalize(r):
     for a in (r.get('assets') if isinstance(r.get('assets'),list) else [])[:40]:
         if isinstance(a,dict) and url(a.get('url')): assets.append({'type':txt(a.get('type'),30),'url':url(a['url'])})
     d={'id':uuid.uuid4().hex,'title':txt(r['title'],150),'url':u,'source':txt(r.get('source'),40) or 'Web','type':r.get('type') if r.get('type') in ('Imagem','Vídeo','Texto') else 'Texto','copy':body,'full_text':txt(r.get('full_text'),50000) if rights=='authorized' else '', 'rights':rights,'assets':assets,'published_at':txt(r.get('published_at'),80),'method':txt(r.get('method'),80) or 'Manual','tags':[txt(t,80) for t in r.get('tags',[])[:20] if txt(t,80)] if isinstance(r.get('tags'),list) and rights=='authorized' else [],'strategy':'','note':txt(r.get('note'),4000),'favorite':False,'demo':False,'art':0,'captured_at':now()}
+    d['links']=[url(v) for v in r.get('links',[])[:50] if url(v)] if isinstance(r.get('links'),list) else []
+    if isinstance(r.get('collection'),dict):
+        d['collection']={k:r['collection'][k] for k in ('robots','terms_confirmed','requests','scope') if k in r['collection'] and isinstance(r['collection'][k],(str,int,bool))}
     d['analysis']=analyze(body+' '+d['full_text']); d['strategy']='; '.join(x['rule'] for x in d['analysis']); return d
 class Store:
     def __init__(self,path):
