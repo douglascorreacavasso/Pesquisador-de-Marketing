@@ -1,0 +1,13 @@
+# Reconstrução V2 — Pesquisa de produtos e postagens
+Reprovação do autor em 17/12/2026. Substituir a bancada de análise de técnicas como experiência principal; manter motor e histórico legados. Não reduzir pesquisa a estatísticas.
+## Fluxo
+1. Selecionar produto do VA ou importar fotos (múltiplas), nome, SKU, EAN, URL e palavras-chave. Pesquisar exato, similares e técnica, de forma independente. Busca textual Google e busca visual Google Imagens/Lens via acesso permitido; adaptadores por Instagram, Facebook, TikTok, YouTube, Pinterest, lojas, Shopify e bibliotecas de anúncios. Pesquisador geral como adaptador após testar contrato. Exibir fontes indisponíveis e fallback manual; não simular resultados.
+2. Colecionar posts completos em cartões: foto/galeria, vídeo/player ou URL, legenda original completa quando autorizada, hashtags, links comerciais, CTA, autor público, data, métricas públicas, plataforma, URL original e evidência. Distinguir download autorizado de link/preview; não copiar material de terceiros para nova campanha. Registrar fonte e licença por ativo.
+3. Decompor composição visual, textos na imagem (OCR), roteiro/transcrição, cena, duração, música, oferta, destino e tags; CIS, OTA, OCROTA, VOTRA e MRC só após validar interface real.
+4. Comparar resultados lado a lado por similaridade visual, produto exato, canal e técnica. Gerar dossiê ResearchPack com manifesto de arquivos, hashes, direitos, fontes, receitas e lacunas. Exportar para Criador e Marketron.
+## Interface
+Topo: produto-alvo e miniaturas, busca textual/visual, pesquisar/pausar/cancelar. Esquerda: missões, canais, filtros, fontes, status real. Centro: grade alternável imagem/vídeo/post completo, deduplicação; abrir fonte. Direita: detalhe completo, legenda, links, origem e decomposição. Inferior: fila, andamento, histórico; abas Dossiê, Comparar, Biblioteca e Modo aula.
+## Aceite
+Importar 30 posts autorizados de 3 canais, com imagens, vídeos e textos; testar 10 buscas reais por texto e foto, sem inventar resultado; rastrear 100% dos ativos para fonte; exportar e importar no Criador. Mostrar captura real da grade, player, detalhes e busca. Offline, cancelamento, limites, duplicatas e erros. 
+## R0
+app/colecao_v2.py importa HTML local autorizado e estrutura metadados/links de mídia. Não realiza busca online, download, reconhecimento visual ou captura de plataformas dinâmicas; próximo passo é integração real. 
