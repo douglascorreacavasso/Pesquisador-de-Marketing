@@ -52,7 +52,7 @@ def main():
     root=tk.Tk()
     root.title(NOME+" — "+VERSAO)
     root.geometry("950x730")
-    root.minsize(680,540)
+    root.minsize(680,600)
     root.configure(bg="#0A1428")
     base=Path(__file__).resolve().parent.parent
     ico=base/"identidade_visual"/"app.ico"
@@ -62,13 +62,13 @@ def main():
     if png.exists():
         logo=tk.PhotoImage(file=str(png))
         root.iconphoto(True,logo)
-    style=ttk.Style(root)
-    style.theme_use("clam")
-    style.configure("TButton",padding=8)
+    from .tema import instalar
+    instalar(root,COR)
     tk.Label(root,text=NOME,font=("Segoe UI",22,"bold"),bg="#0A1428",fg=COR).pack(pady=(18,8))
     tk.Label(root,text="Fundação V0.5 — aprendizado por experiências, operação local",bg="#0A1428",fg="#DCE9F5").pack()
-    tk.Label(root,text=HINT,bg="#0A1428",fg="#DCE9F5",wraplength=850).pack(pady=10)
-    entrada=tk.Text(root,height=8,bg="#162740",fg="#FFFFFF",insertbackground="white",wrap="word")
+    tk.Label(root,text=HINT,bg="#0A1428",fg="#DCE9F5",wraplength=600).pack(pady=10)
+    ttk.Label(root,text="01  ·  Entrada e referências",style="Section.TLabel").pack(anchor="w",padx=22,pady=(0,4))
+    entrada=tk.Text(root,height=7,bg="#162740",fg="#FFFFFF",insertbackground="white",wrap="word")
     entrada.pack(fill="x",padx=22)
     resultado=tk.Text(root,bg="#162740",fg="#FFFFFF",wrap="word",state="disabled")
     barra=ttk.Frame(root)
@@ -119,9 +119,9 @@ def main():
             resultado.delete("1.0","end");resultado.insert("1.0",json.dumps(r,ensure_ascii=False,indent=2));resultado.configure(state="disabled")
         except Exception as e:
             messagebox.showerror("Entrada inválida",str(e))
-    ttk.Button(barra,text="Exemplo — Modo Aula",command=exemplo).pack(side="left")
-    ttk.Button(barra,text=LABEL,command=executar).pack(side="left",padx=8)
-    ttk.Checkbutton(barra,text="Modo Aula (não grava histórico)",variable=modo).pack(side="left")
+    ttk.Button(barra,text="Exemplo — Modo Aula",command=exemplo).grid(row=0,column=0,sticky="w")
+    ttk.Button(barra,text=LABEL,command=executar,style="Accent.TButton").grid(row=0,column=1,sticky="w",padx=8)
+    ttk.Checkbutton(barra,text="Modo Aula — sem gravação de experiência",variable=modo).grid(row=1,column=0,columnspan=2,sticky="w",pady=(4,0))
     arquivos=ttk.Frame(root);arquivos.pack(fill="x",padx=22,pady=(0,8))
     ttk.Button(arquivos,text="Importar arquivo",command=importar).pack(side="left")
     ttk.Button(arquivos,text="Exportar ResearchPack",command=exportar).pack(side="left",padx=8)
@@ -133,6 +133,7 @@ def main():
         abrir_formulario(root,receber)
     ttk.Button(arquivos,text="Nova missão",command=nova_missao).pack(side="left",padx=8)
 
+    ttk.Label(root,text="02  ·  Resultado e receitas",style="Section.TLabel").pack(anchor="w",padx=22,pady=(2,4))
     resultado.pack(fill="both",expand=True,padx=22,pady=(0,22))
     exemplo()
     root.mainloop()
