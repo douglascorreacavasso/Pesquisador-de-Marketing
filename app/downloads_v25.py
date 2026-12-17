@@ -18,7 +18,7 @@ def command(engine,exe,target,folder,delay):
     if engine=="gallery-dl":
         return [exe,"--config-ignore","--no-input","--user-agent",AGENT,"--range","1-5","--sleep-request",str(delay),"--sleep",str(delay),"--filesize-max","20M","--write-metadata","--write-info-json","-D",str(folder),"--",target]
     if engine=="yt-dlp":
-        return [exe,"--ignore-config","--no-playlist","--no-cookies","--no-cookies-from-browser","--no-netrc","--no-cache-dir","--user-agent",AGENT,"--socket-timeout","15","--retries","0","--fragment-retries","0","--sleep-requests",str(delay),"--max-filesize","20M","--format","best[filesize<=20M]/best[filesize_approx<=20M]","--write-info-json","--no-progress","-o",str(folder/"%(id)s.%(ext)s"),"--",target]
+        return [exe,"--ignore-config","--no-playlist","--no-cookies","--no-cookies-from-browser","--no-netrc","--no-cache-dir","--user-agent",AGENT,"--socket-timeout","15","--retries","0","--fragment-retries","0","--sleep-requests",str(delay),"--max-filesize","20M","--format","best","--write-info-json","--no-progress","-o",str(folder/"%(id)s.%(ext)s"),"--",target]
     raise ValueError("Motor desconhecido.")
 
 def download(engine,target,authorized,terms,root):

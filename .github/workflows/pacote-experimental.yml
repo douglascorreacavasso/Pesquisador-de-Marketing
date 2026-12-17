@@ -19,12 +19,18 @@ jobs:
       - run: python -m unittest discover -s tests -p test_coleta_real.py -v
         env:
           PM_REAL_WEB: '1'
+      - run: python -m pip install gallery-dl==1.32.22 yt-dlp
+      - run: python -m unittest discover -s tests -p test_download_real_v25.py -v
+        env:
+          PM_REAL_DOWNLOAD: '1'
+      - run: python -m unittest discover -s tests -p test_social_real_v25.py -v
+        env:
+          PM_REAL_SOCIAL: '1'
       - run: python -m unittest discover -s tests -p test_midia_real.py -v
         env:
           PM_REAL_MEDIA: '1'
   pacote-windows:
     runs-on: windows-latest
-    needs: midia-real
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -54,6 +60,7 @@ jobs:
       - name: Instalar, executar e desinstalar em runner Windows
         shell: pwsh
         run: |
+          $env:PM_SMOKE_REPORT = Join-Path $env:RUNNER_TEMP "pm-smoke.txt"
           $setup = (Get-ChildItem dist\instalador\*.exe | Select-Object -First 1).FullName
           $dest = Join-Path $env:RUNNER_TEMP "PM-install-test"
           $data = Join-Path $env:LOCALAPPDATA "PesquisadorMarketingV22"

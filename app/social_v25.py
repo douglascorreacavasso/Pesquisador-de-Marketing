@@ -12,7 +12,12 @@ def search_social(provider,query,terms,transport=fetch):
     if provider not in ("bluesky","youtube"): return {"state":"unavailable","reason":PROVIDERS[provider],"results":[]}
     headers={"Accept":"application/json"}
     if provider=="bluesky":
-        endpoint="https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts?"+urlencode({"q":q,"limit":10})
+        if q.startswith("@"):
+            actor=q[1:]
+            if not re.fullmatch(r"[A-Za-z0-9.-]+",actor) or "." not in actor: raise ValueError("Informe @handle completo.")
+            endpoint="https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?"+urlencode({"actor":actor,"limit":10,"filter":"posts_no_replies"})
+        else:
+            endpoint="https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts?"+urlencode({"q":q,"limit":10})
     else:
         key=os.environ.get("PM_YOUTUBE_API_KEY")
         if not key: return {"state":"unavailable","reason":PROVIDERS[provider],"results":[]}
@@ -22,7 +27,8 @@ def search_social(provider,query,terms,transport=fetch):
     if status!=200: return {"state":"unavailable","reason":f"API oficial respondeu HTTP {status}; sem fallback de scraping.","results":[]}
     data=json.loads(raw); rows=[]
     if provider=="bluesky":
-        for p in data.get("posts",[])[:10]:
+        posts=[x.get("post",{}) for x in data.get("feed",[])] if q.startswith("@") else data.get("posts",[])
+        for p in posts[:10]:
             uri=p.get("uri",""); m=re.fullmatch(r"at://(did:[a-zA-Z0-9:._%-]+)/app\.bsky\.feed\.post/([a-zA-Z0-9._~-]+)",uri)
             if not m: continue
             rows.append({"title":"Publicação Bluesky "+m[2],"url":"https://bsky.app/profile/"+quote(m[1],safe=":")+"/post/"+m[2],"source":"Bluesky","rights":"reference","published_at":txt(p.get("record",{}).get("createdAt"),80),"method":"API oficial Bluesky"})
