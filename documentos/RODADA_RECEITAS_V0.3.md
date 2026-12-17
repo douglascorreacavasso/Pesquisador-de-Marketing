@@ -1,0 +1,3 @@
+# Pesquisa estratégica V0.3
+
+A bancada/CLI aceita o formato anterior e JSON do tipo pesquisa_estrategica (exemplo em fixtures). Normaliza URLs, deduplica referências, agrupa cinco técnicas anotadas e produz ResearchPack com estrutura abstrata, restrições, fatos próprios e versão. O arquivo pode ser passado ao Criador, selecionando receita. Não consulta automaticamente a internet; URLs são referências declaradas. Não afirmar eficácia por contagem. Conteúdo de exemplo fictício. Para exportar a saída CLI, gravar stdout em novo arquivo UTF-8; experiencia_id extra é metadado local. Interface de pesquisa avançada e fontes autorizadas ainda pendentes.

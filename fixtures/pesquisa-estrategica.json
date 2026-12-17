@@ -1,0 +1,27 @@
+{
+  "tipo": "pesquisa_estrategica",
+  "produto": {
+    "id": "copo-01",
+    "revisao": "r1",
+    "nome": "Copo",
+    "fatos": [
+      "Capacidade de 300 ml"
+    ],
+    "cta": "Conheça o produto"
+  },
+  "referencias": [
+    {
+      "url": "https://example.org/a",
+      "tecnicas": [
+        "faq",
+        "demonstração"
+      ]
+    },
+    {
+      "url": "https://example.org/b",
+      "tecnicas": [
+        "faq"
+      ]
+    }
+  ]
+}

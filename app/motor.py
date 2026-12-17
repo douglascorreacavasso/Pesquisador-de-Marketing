@@ -1,7 +1,11 @@
+import json
+from .receitas import pesquisar
 from collections import defaultdict
 from urllib.parse import urlsplit
 
 def processar(texto):
+    if texto.lstrip().startswith('{'):
+        return pesquisar(json.loads(texto))
     tecnicas = defaultdict(set)
     for linha in texto.splitlines():
         if not linha.strip():
