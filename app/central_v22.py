@@ -5,6 +5,7 @@ from pathlib import Path
 from .acervo_v21 import Store, extract, url
 from . import descoberta_v3 as engines
 from .laboratorio_v23 import Missions, discovery_links
+from . import midia_v24 as media
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "central_web"
@@ -55,9 +56,10 @@ class Handler(BaseHTTPRequestHandler):
         if not self.allowed(): return
         path=self.path.split("?")[0]
         s=self.server
-        if path=="/api/health": return self.send_data({"version":"2.3","csrf":s.token,"searx_port":s.searx_port})
+        if path=="/api/health": return self.send_data({"version":"2.4","csrf":s.token,"searx_port":s.searx_port})
         if path=="/api/records": return self.send_data(s.store.list())
         if path=="/api/missions": return self.send_data(s.missions.list())
+        if path=="/api/media-capabilities": return self.send_data(media.capabilities())
         if path=="/api/events": return self.send_data(s.store.events())
         if path=="/api/export": return self.send_data(s.store.pack())
         routes={"/":(WEB/"index.html","text/html; charset=utf-8"),
@@ -87,6 +89,7 @@ class Handler(BaseHTTPRequestHandler):
             elif self.path=="/api/mission-create": r=s.missions.create(j)
             elif self.path=="/api/mission-attach": r=s.missions.attach(j.get("id"),j.get("ids"))
             elif self.path=="/api/mission-recipes": r=s.missions.recipes(j.get("id"))
+            elif self.path=="/api/media-analyze": r=media.analyze_file(j.get("file"),j.get("kind"),j.get("authorized"),j.get("language","por+eng"))
             else: return self.send_data({"error":"Rota inexistente."},404)
             self.send_data(r)
         except (ValueError,TypeError,KeyError) as e: self.send_data({"error":str(e)},400)
@@ -107,7 +110,7 @@ def main():
     if not 0<=args.searx_port<=65535: parser.error("Porta SearXNG inválida.")
     s=make_server(args.db,args.port,args.searx_port)
     address=f"http://127.0.0.1:{s.server_port}/"
-    print("Central V2.3:",address,flush=True)
+    print("Central V2.4:",address,flush=True)
     if not args.no_browser: webbrowser.open(address)
     try: s.serve_forever()
     except KeyboardInterrupt: pass

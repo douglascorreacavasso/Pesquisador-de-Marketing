@@ -20,3 +20,6 @@ Executar `python -m app.central_v22` (ou `INICIAR_CENTRAL_WINDOWS.bat`, exige Py
 
 ## V2.3
 Missões persistentes, revisão humana, receitas, consultas manuais e correção de fechamento SQLite no Windows. [Rodada V2.3](documentos/RODADA-V2.3.md). Mesma entrada experimental `python -m app.central_v22`; sem migração automática ou homologação.
+
+## V2.4
+Bancada de mídia local autorizada: paleta, dimensões, SHA-256, OCR Tesseract e inspeção FFprobe opcionais. Instale esses executáveis separadamente e adicione ao PATH se desejar; Tesseract requer os idiomas selecionados. [Rodada V2.4](documentos/RODADA-V2.4.md). Sem download automático.
