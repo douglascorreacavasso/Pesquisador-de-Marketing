@@ -1,0 +1,52 @@
+name: Pacote Windows experimental e motores reais
+on:
+  push:
+    branches: ['revisao/reconstrucao-v2-20261217']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  midia-real:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-por ffmpeg fonts-dejavu-core
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -p test_midia_real.py -v
+        env:
+          PM_REAL_MEDIA: '1'
+  pacote-windows:
+    runs-on: windows-latest
+    needs: midia-real
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt "pyinstaller>=6.11,<7"
+      - run: python -m unittest discover -s tests -v
+      - run: python launcher.py --smoke-test
+      - name: Construir aplicativo
+        run: python -m PyInstaller --noconfirm --clean --onedir --windowed --name PesquisadorMarketing --icon identidade_visual/app.ico --add-data "app/central_web;app/central_web" --add-data "identidade_visual;identidade_visual" --collect-all trafilatura --collect-all justext --collect-all dateparser launcher.py
+      - name: Autoteste do executável
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath ".\dist\PesquisadorMarketing\PesquisadorMarketing.exe" -ArgumentList "--smoke-test" -PassThru
+          if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "Timeout no autoteste" }
+          if ($p.ExitCode -ne 0) { throw "Autoteste falhou: $($p.ExitCode)" }
+      - name: Construir instalador
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { throw "Inno Setup não disponível no runner" }
+          & $iscc instalador\pesquisador.iss
+          if ($LASTEXITCODE -ne 0) { throw "Compilação do instalador falhou" }
+          Get-FileHash dist\instalador\*.exe -Algorithm SHA256 | Format-List | Out-File -Encoding utf8 dist\instalador\SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PesquisadorMarketing-Windows-experimental
+          path: dist/instalador/
+          if-no-files-found: error

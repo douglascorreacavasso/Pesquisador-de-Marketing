@@ -23,3 +23,6 @@ Missões persistentes, revisão humana, receitas, consultas manuais e correção
 
 ## V2.4
 Bancada de mídia local autorizada: paleta, dimensões, SHA-256, OCR Tesseract e inspeção FFprobe opcionais. Instale esses executáveis separadamente e adicione ao PATH se desejar; Tesseract requer os idiomas selecionados. [Rodada V2.4](documentos/RODADA-V2.4.md). Sem download automático.
+
+## V2.4.1 — pacote experimental
+`python launcher.py` abre controlador desktop; `python launcher.py --smoke-test` valida o servidor local. Workflow separado para ensaios reais de mídia e geração experimental de instalador Windows. [Detalhes e limites](documentos/RODADA-V2.4.1.md). Sem release homologada.
