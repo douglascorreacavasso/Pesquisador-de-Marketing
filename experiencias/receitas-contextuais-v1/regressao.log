@@ -1,0 +1,18 @@
+test_arquivo (test_arquivos.TestArquivos.test_arquivo) ... ok
+test_resultado_atual_e_aula (test_arquivos.TestArquivos.test_resultado_atual_e_aula) ... ok
+test_formulario (test_bancada.TestBancada.test_formulario) ... ok
+test_sem_fatos (test_bancada.TestBancada.test_sem_fatos) ... ok
+test_historico (test_motor.TestMotor.test_historico) ... ok
+test_motor (test_motor.TestMotor.test_motor) ... ok
+test_invalidos (test_receitas.TestReceitas.test_invalidos) ... ok
+test_receitas (test_receitas.TestReceitas.test_receitas) ... ok
+test_falha_registrada_sem_confianca (test_rede.TestRede.test_falha_registrada_sem_confianca) ... ok
+test_persistencia_feedback_e_replay (test_rede.TestRede.test_persistencia_feedback_e_replay) ... ok
+test_cli_e_researchpack_inalterado (test_selecao_receitas.LaboratorioTest.test_cli_e_researchpack_inalterado) ... ok
+test_feedback_nativo_grupos_distintos_e_sigilo (test_selecao_receitas.LaboratorioTest.test_feedback_nativo_grupos_distintos_e_sigilo) ... ok
+test_sem_feedback_sem_aprendizado_e_travas_permanecem (test_selecao_receitas.LaboratorioTest.test_sem_feedback_sem_aprendizado_e_travas_permanecem) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.769s
+
+OK

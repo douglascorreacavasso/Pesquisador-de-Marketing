@@ -31,12 +31,30 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--autoteste",action="store_true")
     p.add_argument("--entrada",type=Path)
+    p.add_argument("--triagem-receitas",action="store_true",help="Consulta experimental local; não altera ResearchPack")
+    p.add_argument("--observar-receita",metavar="ID",help="Registrar rascunho revisto, sem nota automática")
+    p.add_argument("--grupo-receita",help="Grupo técnico para deduplicação e teste sem histórico do próprio grupo")
+
     argumentos(p)
     args=p.parse_args()
+    if (args.triagem_receitas or args.observar_receita) and (args.autoteste or args.avaliar or args.resumo_rede or args.exportar_experiencias):
+        p.error("Não combine laboratório com autoteste ou operações de histórico.")
     if args.autoteste:
         print(json.dumps(processar(EXEMPLO),ensure_ascii=False))
         return
     if comando_rede(args,NAMESPACE):return
+    if args.triagem_receitas or args.observar_receita:
+        if (not args.entrada or (args.triagem_receitas and args.observar_receita)
+                or (args.observar_receita and not args.grupo_receita)):
+            p.error("Escolha uma operação e um JSON de entrada; observar exige grupo.")
+        from .selecao_receitas import LaboratorioReceitas
+        lab=LaboratorioReceitas(rede_local(NAMESPACE))
+        entrada=json.loads(ler_entrada(args.entrada))
+        if args.observar_receita:
+            r={"experiencia_id":lab.observar(entrada,args.observar_receita,args.grupo_receita,args.chamada_id)}
+        else:r=lab.sugerir(entrada,args.grupo_receita)
+        print(json.dumps(r,ensure_ascii=False,indent=2))
+        return
     if args.entrada:
         r,eid=rede_local(NAMESPACE).executar(SERVICO,processar,ler_entrada(args.entrada),"externa",args.chamada_id)
         print(json.dumps({**r,"experiencia_id":eid},ensure_ascii=False,indent=2))

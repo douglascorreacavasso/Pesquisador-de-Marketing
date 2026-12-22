@@ -1,0 +1,2326 @@
+{
+  "escopo": "Fixture própria com avaliações programadas como oráculo, sem campanha, faturamento, pessoas ou rede.",
+  "temas_treino": [
+    "ceramica",
+    "encadernacao",
+    "organizador",
+    "regua",
+    "porta-copos",
+    "muda"
+  ],
+  "temas_reserva": [
+    "luminaria",
+    "panela",
+    "porta-lapis",
+    "jarro"
+  ],
+  "hosts_sem_intersecao": [
+    90,
+    60
+  ],
+  "rede_efetiva": {
+    "experiencias": 438,
+    "nos": 450,
+    "arestas": 1319,
+    "feedbacks": [
+      {
+        "servico": "revisar_receita_contextual_comparacao",
+        "peso": -0.8571428571428571,
+        "suporte": 84
+      },
+      {
+        "servico": "revisar_receita_contextual_demonstracao",
+        "peso": -0.8666666666666667,
+        "suporte": 90
+      },
+      {
+        "servico": "revisar_receita_contextual_educativo",
+        "peso": -0.06666666666666665,
+        "suporte": 90
+      },
+      {
+        "servico": "revisar_receita_contextual_faq",
+        "peso": -0.3333333333333334,
+        "suporte": 90
+      },
+      {
+        "servico": "revisar_receita_contextual_oferta",
+        "peso": -0.8571428571428571,
+        "suporte": 84
+      }
+    ]
+  },
+  "coortes": {
+    "reserva": {
+      "n": 60,
+      "metricas": {
+        "frequencia": {
+          "acerto_top1": 0.6666666666666666,
+          "mrr": 0.8333333333333334
+        },
+        "regra": {
+          "acerto_top1": 0.4666666666666667,
+          "mrr": 0.7333333333333333
+        },
+        "aprendido": {
+          "acerto_top1": 1,
+          "mrr": 1.0
+        }
+      },
+      "casos": [
+        {
+          "tema": "luminaria",
+          "objetivo": "duvidas",
+          "cenario": 0,
+          "ouro": "faq",
+          "frequencia": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "luminaria",
+          "objetivo": "duvidas",
+          "cenario": 1,
+          "ouro": "educativo",
+          "frequencia": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "luminaria",
+          "objetivo": "duvidas",
+          "cenario": 2,
+          "ouro": "educativo",
+          "frequencia": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "luminaria",
+          "objetivo": "mostrar",
+          "cenario": 0,
+          "ouro": "demonstracao",
+          "frequencia": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "regra": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "aprendido": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "luminaria",
+          "objetivo": "mostrar",
+          "cenario": 1,
+          "ouro": "faq",
+          "frequencia": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "regra": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "demonstracao",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "luminaria",
+          "objetivo": "mostrar",
+          "cenario": 2,
+          "ouro": "faq",
+          "frequencia": [
+            "faq",
+            "demonstracao",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "regra": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "demonstracao",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "luminaria",
+          "objetivo": "educar",
+          "cenario": 0,
+          "ouro": "educativo",
+          "frequencia": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "luminaria",
+          "objetivo": "educar",
+          "cenario": 1,
+          "ouro": "faq",
+          "frequencia": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "luminaria",
+          "objetivo": "educar",
+          "cenario": 2,
+          "ouro": "faq",
+          "frequencia": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "luminaria",
+          "objetivo": "condicao",
+          "cenario": 0,
+          "ouro": "oferta",
+          "frequencia": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "regra": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "aprendido": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "luminaria",
+          "objetivo": "condicao",
+          "cenario": 1,
+          "ouro": "educativo",
+          "frequencia": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "regra": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "aprendido": [
+            "educativo",
+            "oferta",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "luminaria",
+          "objetivo": "condicao",
+          "cenario": 2,
+          "ouro": "educativo",
+          "frequencia": [
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "regra": [
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "aprendido": [
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "excluidas": [
+            "oferta"
+          ]
+        },
+        {
+          "tema": "luminaria",
+          "objetivo": "comparar",
+          "cenario": 0,
+          "ouro": "comparacao",
+          "frequencia": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "regra": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "aprendido": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "luminaria",
+          "objetivo": "comparar",
+          "cenario": 1,
+          "ouro": "educativo",
+          "frequencia": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "regra": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "luminaria",
+          "objetivo": "comparar",
+          "cenario": 2,
+          "ouro": "educativo",
+          "frequencia": [
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "regra": [
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "excluidas": [
+            "comparacao"
+          ]
+        },
+        {
+          "tema": "panela",
+          "objetivo": "duvidas",
+          "cenario": 0,
+          "ouro": "faq",
+          "frequencia": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "panela",
+          "objetivo": "duvidas",
+          "cenario": 1,
+          "ouro": "educativo",
+          "frequencia": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "panela",
+          "objetivo": "duvidas",
+          "cenario": 2,
+          "ouro": "educativo",
+          "frequencia": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "panela",
+          "objetivo": "mostrar",
+          "cenario": 0,
+          "ouro": "demonstracao",
+          "frequencia": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "regra": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "aprendido": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "panela",
+          "objetivo": "mostrar",
+          "cenario": 1,
+          "ouro": "faq",
+          "frequencia": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "regra": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "demonstracao",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "panela",
+          "objetivo": "mostrar",
+          "cenario": 2,
+          "ouro": "faq",
+          "frequencia": [
+            "faq",
+            "demonstracao",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "regra": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "demonstracao",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "panela",
+          "objetivo": "educar",
+          "cenario": 0,
+          "ouro": "educativo",
+          "frequencia": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "panela",
+          "objetivo": "educar",
+          "cenario": 1,
+          "ouro": "faq",
+          "frequencia": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "panela",
+          "objetivo": "educar",
+          "cenario": 2,
+          "ouro": "faq",
+          "frequencia": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "panela",
+          "objetivo": "condicao",
+          "cenario": 0,
+          "ouro": "oferta",
+          "frequencia": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "regra": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "aprendido": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "panela",
+          "objetivo": "condicao",
+          "cenario": 1,
+          "ouro": "educativo",
+          "frequencia": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "regra": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "aprendido": [
+            "educativo",
+            "oferta",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "panela",
+          "objetivo": "condicao",
+          "cenario": 2,
+          "ouro": "educativo",
+          "frequencia": [
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "regra": [
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "aprendido": [
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "excluidas": [
+            "oferta"
+          ]
+        },
+        {
+          "tema": "panela",
+          "objetivo": "comparar",
+          "cenario": 0,
+          "ouro": "comparacao",
+          "frequencia": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "regra": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "aprendido": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "panela",
+          "objetivo": "comparar",
+          "cenario": 1,
+          "ouro": "educativo",
+          "frequencia": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "regra": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "panela",
+          "objetivo": "comparar",
+          "cenario": 2,
+          "ouro": "educativo",
+          "frequencia": [
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "regra": [
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "excluidas": [
+            "comparacao"
+          ]
+        },
+        {
+          "tema": "porta-lapis",
+          "objetivo": "duvidas",
+          "cenario": 0,
+          "ouro": "faq",
+          "frequencia": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "porta-lapis",
+          "objetivo": "duvidas",
+          "cenario": 1,
+          "ouro": "educativo",
+          "frequencia": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "porta-lapis",
+          "objetivo": "duvidas",
+          "cenario": 2,
+          "ouro": "educativo",
+          "frequencia": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "porta-lapis",
+          "objetivo": "mostrar",
+          "cenario": 0,
+          "ouro": "demonstracao",
+          "frequencia": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "regra": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "aprendido": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "porta-lapis",
+          "objetivo": "mostrar",
+          "cenario": 1,
+          "ouro": "faq",
+          "frequencia": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "regra": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "demonstracao",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "porta-lapis",
+          "objetivo": "mostrar",
+          "cenario": 2,
+          "ouro": "faq",
+          "frequencia": [
+            "faq",
+            "demonstracao",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "regra": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "demonstracao",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "porta-lapis",
+          "objetivo": "educar",
+          "cenario": 0,
+          "ouro": "educativo",
+          "frequencia": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "porta-lapis",
+          "objetivo": "educar",
+          "cenario": 1,
+          "ouro": "faq",
+          "frequencia": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "porta-lapis",
+          "objetivo": "educar",
+          "cenario": 2,
+          "ouro": "faq",
+          "frequencia": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "porta-lapis",
+          "objetivo": "condicao",
+          "cenario": 0,
+          "ouro": "oferta",
+          "frequencia": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "regra": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "aprendido": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "porta-lapis",
+          "objetivo": "condicao",
+          "cenario": 1,
+          "ouro": "educativo",
+          "frequencia": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "regra": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "aprendido": [
+            "educativo",
+            "oferta",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "porta-lapis",
+          "objetivo": "condicao",
+          "cenario": 2,
+          "ouro": "educativo",
+          "frequencia": [
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "regra": [
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "aprendido": [
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "excluidas": [
+            "oferta"
+          ]
+        },
+        {
+          "tema": "porta-lapis",
+          "objetivo": "comparar",
+          "cenario": 0,
+          "ouro": "comparacao",
+          "frequencia": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "regra": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "aprendido": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "porta-lapis",
+          "objetivo": "comparar",
+          "cenario": 1,
+          "ouro": "educativo",
+          "frequencia": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "regra": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "porta-lapis",
+          "objetivo": "comparar",
+          "cenario": 2,
+          "ouro": "educativo",
+          "frequencia": [
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "regra": [
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "excluidas": [
+            "comparacao"
+          ]
+        },
+        {
+          "tema": "jarro",
+          "objetivo": "duvidas",
+          "cenario": 0,
+          "ouro": "faq",
+          "frequencia": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "jarro",
+          "objetivo": "duvidas",
+          "cenario": 1,
+          "ouro": "educativo",
+          "frequencia": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "jarro",
+          "objetivo": "duvidas",
+          "cenario": 2,
+          "ouro": "educativo",
+          "frequencia": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "jarro",
+          "objetivo": "mostrar",
+          "cenario": 0,
+          "ouro": "demonstracao",
+          "frequencia": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "regra": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "aprendido": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "jarro",
+          "objetivo": "mostrar",
+          "cenario": 1,
+          "ouro": "faq",
+          "frequencia": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "regra": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "demonstracao",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "jarro",
+          "objetivo": "mostrar",
+          "cenario": 2,
+          "ouro": "faq",
+          "frequencia": [
+            "faq",
+            "demonstracao",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "regra": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "demonstracao",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "jarro",
+          "objetivo": "educar",
+          "cenario": 0,
+          "ouro": "educativo",
+          "frequencia": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "jarro",
+          "objetivo": "educar",
+          "cenario": 1,
+          "ouro": "faq",
+          "frequencia": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "jarro",
+          "objetivo": "educar",
+          "cenario": 2,
+          "ouro": "faq",
+          "frequencia": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "jarro",
+          "objetivo": "condicao",
+          "cenario": 0,
+          "ouro": "oferta",
+          "frequencia": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "regra": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "aprendido": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "jarro",
+          "objetivo": "condicao",
+          "cenario": 1,
+          "ouro": "educativo",
+          "frequencia": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "regra": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "aprendido": [
+            "educativo",
+            "oferta",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "jarro",
+          "objetivo": "condicao",
+          "cenario": 2,
+          "ouro": "educativo",
+          "frequencia": [
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "regra": [
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "aprendido": [
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "excluidas": [
+            "oferta"
+          ]
+        },
+        {
+          "tema": "jarro",
+          "objetivo": "comparar",
+          "cenario": 0,
+          "ouro": "comparacao",
+          "frequencia": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "regra": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "aprendido": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "jarro",
+          "objetivo": "comparar",
+          "cenario": 1,
+          "ouro": "educativo",
+          "frequencia": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "regra": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "jarro",
+          "objetivo": "comparar",
+          "cenario": 2,
+          "ouro": "educativo",
+          "frequencia": [
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "regra": [
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "excluidas": [
+            "comparacao"
+          ]
+        }
+      ]
+    },
+    "estresse_mesmas_familias": {
+      "n": 20,
+      "metricas": {
+        "frequencia": {
+          "acerto_top1": 1,
+          "mrr": 1.0
+        },
+        "regra": {
+          "acerto_top1": 1,
+          "mrr": 1.0
+        },
+        "aprendido": {
+          "acerto_top1": 0,
+          "mrr": 0.5
+        }
+      },
+      "casos": [
+        {
+          "tema": "luminaria",
+          "objetivo": "duvidas",
+          "cenario": 3,
+          "ouro": "faq",
+          "frequencia": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "luminaria",
+          "objetivo": "mostrar",
+          "cenario": 3,
+          "ouro": "demonstracao",
+          "frequencia": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "regra": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "demonstracao",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "luminaria",
+          "objetivo": "educar",
+          "cenario": 3,
+          "ouro": "educativo",
+          "frequencia": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "luminaria",
+          "objetivo": "condicao",
+          "cenario": 3,
+          "ouro": "oferta",
+          "frequencia": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "regra": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "aprendido": [
+            "educativo",
+            "oferta",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "luminaria",
+          "objetivo": "comparar",
+          "cenario": 3,
+          "ouro": "comparacao",
+          "frequencia": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "regra": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "panela",
+          "objetivo": "duvidas",
+          "cenario": 3,
+          "ouro": "faq",
+          "frequencia": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "panela",
+          "objetivo": "mostrar",
+          "cenario": 3,
+          "ouro": "demonstracao",
+          "frequencia": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "regra": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "demonstracao",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "panela",
+          "objetivo": "educar",
+          "cenario": 3,
+          "ouro": "educativo",
+          "frequencia": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "panela",
+          "objetivo": "condicao",
+          "cenario": 3,
+          "ouro": "oferta",
+          "frequencia": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "regra": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "aprendido": [
+            "educativo",
+            "oferta",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "panela",
+          "objetivo": "comparar",
+          "cenario": 3,
+          "ouro": "comparacao",
+          "frequencia": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "regra": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "porta-lapis",
+          "objetivo": "duvidas",
+          "cenario": 3,
+          "ouro": "faq",
+          "frequencia": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "porta-lapis",
+          "objetivo": "mostrar",
+          "cenario": 3,
+          "ouro": "demonstracao",
+          "frequencia": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "regra": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "demonstracao",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "porta-lapis",
+          "objetivo": "educar",
+          "cenario": 3,
+          "ouro": "educativo",
+          "frequencia": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "porta-lapis",
+          "objetivo": "condicao",
+          "cenario": 3,
+          "ouro": "oferta",
+          "frequencia": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "regra": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "aprendido": [
+            "educativo",
+            "oferta",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "porta-lapis",
+          "objetivo": "comparar",
+          "cenario": 3,
+          "ouro": "comparacao",
+          "frequencia": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "regra": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "jarro",
+          "objetivo": "duvidas",
+          "cenario": 3,
+          "ouro": "faq",
+          "frequencia": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "jarro",
+          "objetivo": "mostrar",
+          "cenario": 3,
+          "ouro": "demonstracao",
+          "frequencia": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "regra": [
+            "demonstracao",
+            "faq",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "demonstracao",
+            "comparacao",
+            "educativo",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "jarro",
+          "objetivo": "educar",
+          "cenario": 3,
+          "ouro": "educativo",
+          "frequencia": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "regra": [
+            "educativo",
+            "faq",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "aprendido": [
+            "faq",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "oferta"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "jarro",
+          "objetivo": "condicao",
+          "cenario": 3,
+          "ouro": "oferta",
+          "frequencia": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "regra": [
+            "oferta",
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "aprendido": [
+            "educativo",
+            "oferta",
+            "comparacao",
+            "demonstracao",
+            "faq"
+          ],
+          "excluidas": []
+        },
+        {
+          "tema": "jarro",
+          "objetivo": "comparar",
+          "cenario": 3,
+          "ouro": "comparacao",
+          "frequencia": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "regra": [
+            "comparacao",
+            "educativo",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "aprendido": [
+            "educativo",
+            "comparacao",
+            "demonstracao",
+            "faq",
+            "oferta"
+          ],
+          "excluidas": []
+        }
+      ]
+    }
+  },
+  "limite": "Mede adequação a anotações sintéticas. Consultas não treinam automaticamente; não mede impacto comercial."
+}
