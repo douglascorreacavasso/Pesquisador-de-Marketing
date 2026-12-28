@@ -8,15 +8,19 @@ from datetime import datetime, timezone
 from .motor import processar
 from .arquivos import ler_entrada, exportar_resultado, ResultadoSessao
 from .experiencia import rede_local, argumentos, comando_rede
+from .cain_receiver import extend as cain_extend, feedback as cain_feedback
 NAMESPACE="pesquisador-marketing"
 SERVICO="analisar_tecnicas"
 NOME="Pesquisador de Marketing"
-VERSAO="0.5.0"
+VERSAO="0.5.1"
 ID="Marketron.pesquisador-marketing"
 COR="#22D3EE"
 EXEMPLO="https://example.org/a | demonstração, FAQ\nhttps://example.org/b | demonstração, oferta\nhttps://example.org/c | FAQ"
 HINT="Referências por linha ou JSON pesquisa_estrategica. Importe arquivo e execute em modo real para exportar ResearchPack."
 LABEL="Analisar técnicas cadastradas"
+
+def processar_real(texto):
+    return cain_extend(texto,processar,NAMESPACE)
 
 def registrar(banco, entrada, resultado):
     banco=Path(banco)
@@ -32,13 +36,18 @@ def main():
     p.add_argument("--autoteste",action="store_true")
     p.add_argument("--entrada",type=Path)
     argumentos(p)
+    p.add_argument("--cain-feedback",nargs=2,metavar=("RECIBO","NOTA"))
     args=p.parse_args()
     if args.autoteste:
         print(json.dumps(processar(EXEMPLO),ensure_ascii=False))
         return
+    if args.cain_feedback:
+        recibo,nota=args.cain_feedback
+        if nota not in ("1","-1"):raise ValueError("Nota CAIN: 1 ou -1")
+        print(json.dumps(cain_feedback(NAMESPACE,recibo,nota=="1")));return
     if comando_rede(args,NAMESPACE):return
     if args.entrada:
-        r,eid=rede_local(NAMESPACE).executar(SERVICO,processar,ler_entrada(args.entrada),"externa",args.chamada_id)
+        r,eid=rede_local(NAMESPACE).executar(SERVICO,processar_real,ler_entrada(args.entrada),"externa",args.chamada_id)
         print(json.dumps({**r,"experiencia_id":eid},ensure_ascii=False,indent=2))
         return
     import tkinter as tk
@@ -110,7 +119,7 @@ def main():
             texto=entrada.get("1.0","end-1c")
             if modo.get():r=processar(texto)
             else:
-                r,eid=rede_local(NAMESPACE).executar(SERVICO,processar,texto)
+                r,eid=rede_local(NAMESPACE).executar(SERVICO,processar_real,texto)
                 r={**r,"experiencia_id":eid}
                 local=Path(os.environ.get("LOCALAPPDATA",str(Path.home()/".local"/"share")))/ID/"dados.sqlite"
                 registrar(local,texto,r)
@@ -121,6 +130,18 @@ def main():
             messagebox.showerror("Entrada inválida",str(e))
     ttk.Button(barra,text="Exemplo — Modo Aula",command=exemplo).grid(row=0,column=0,sticky="w")
     ttk.Button(barra,text=LABEL,command=executar,style="Accent.TButton").grid(row=0,column=1,sticky="w",padx=8)
+    def avaliar_cain():
+        if modo.get():return
+        from tkinter import simpledialog
+        receipt=simpledialog.askstring("CAIN - feedback","Recibo CAIN mostrado na proposta (copie o campo receipt):",parent=root)
+        if not receipt:return
+        try:
+            nota=messagebox.askyesnocancel("CAIN - feedback","A proposta foi util? Sim = util; nao = rejeitada; cancelar = sem registro.",parent=root)
+            if nota is not None:
+                cain_feedback(NAMESPACE,receipt,nota)
+                messagebox.showinfo("CAIN","Feedback registrado no grafo separado.")
+        except Exception as exc:messagebox.showerror("CAIN",str(exc))
+    ttk.Button(barra,text="Avaliar proposta CAIN",command=avaliar_cain).grid(row=0,column=2,sticky="w",padx=4)
     ttk.Checkbutton(barra,text="Modo Aula — sem gravação de experiência",variable=modo).grid(row=1,column=0,columnspan=2,sticky="w",pady=(4,0))
     arquivos=ttk.Frame(root);arquivos.pack(fill="x",padx=22,pady=(0,8))
     ttk.Button(arquivos,text="Importar arquivo",command=importar).pack(side="left")
