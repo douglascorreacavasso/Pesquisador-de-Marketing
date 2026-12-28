@@ -1,7 +1,7 @@
 {
   "app_id": "DouglasCorreaCavasso.PesquisadorMarketing",
   "nome": "Pesquisador de Marketing",
-  "versao": "0.1.0",
+  "versao": "0.5.1",
   "modo": "pronto",
   "executavel": "Pesquisador-de-Marketing.exe",
   "pronto": {
